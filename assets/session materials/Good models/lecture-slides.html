@@ -308,6 +308,14 @@
       }
     }
 
+    /* Example model slide */
+    .ebola-layout { display: grid; grid-template-columns: 350px 1fr; gap: 1.2em; align-items: start; }
+    .reveal .ebola-layout figure svg { max-width: 100%; }
+    .reveal .ebola-layout ul { margin: 0.2em 0 0; }
+    .reveal .ebola-layout li { font-size: 0.56em; line-height: 1.35; margin-bottom: 0.4em; }
+    .reveal .ebola-layout .source { bottom: 2.9em; }
+    .reveal .ebola-layout .ebola-fit { font-size: 0.66em; margin: 0.2em 0 0; }
+
     /* Live poll slide */
     .poll-layout { display: grid; grid-template-columns: 260px 1fr; gap: 1em; align-items: stretch; height: 70%; }
     .poll-qr { text-align: center; }
@@ -335,11 +343,48 @@
     .poll-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #6b7885; font-size: 0.6em !important; margin: 0; }
     .poll-reset { position: absolute; right: 8px; bottom: 8px; font-size: 0.35em; padding: 0.3em 0.7em; border: 1px solid var(--rule); background: white; color: #6b7885; cursor: pointer; }
 
-    /* Two-part slide */
-    .two-parts .concept-box { position: relative; padding: 0.8em 0.9em 0.8em 3.2em; }
-    .part-letter { position: absolute; left: 0.35em; top: 0.3em; font-size: 2.2em; font-weight: 800; color: var(--green); line-height: 1; }
-    .two-parts p { font-size: 0.62em; }
-    .two-parts .part-source { color: var(--navy); font-weight: 600; margin-top: 0.6em; }
+    /* Section name in the footer */
+    .reveal .slides section[data-part]:not(.title-slide)::before { content: "Identifying a Good Model  |  " attr(data-part); }
+
+    /* Three-part slide */
+    .three-parts { grid-template-columns: 1fr 1fr 1fr; }
+    .three-parts .concept-box { padding: 0.7em 0.8em; }
+    .three-parts h3 { font-size: 0.95em; margin: 0.3em 0 0.4em; }
+    .three-parts p { font-size: 0.62em; }
+
+    /* Data and reporting slides */
+    .data-two h3 { font-size: 1em; }
+    .data-two p { font-size: 0.64em; margin: 0.5em 0 0; }
+    .reveal .data-table { width: 100%; border-collapse: collapse; font-size: 0.6em; margin: 0.4em 0 0.6em; }
+    .reveal .data-table th { text-align: left; color: var(--navy); border-bottom: 2px solid var(--navy); padding: 0.4em 0.6em; }
+    .reveal .data-table td { border-bottom: 1px solid var(--rule); padding: 0.45em 0.6em; vertical-align: top; line-height: 1.35; }
+    .reveal .guide-table { font-size: 0.54em; }
+    .topic-grid.repo-grid { grid-template-columns: 1fr 1fr 1fr; }
+    .reveal .repo-grid div { font-size: 0.6em; padding: 0.6em 0.7em; }
+    .reveal .suff-table { font-size: 0.56em; }
+    .flow.growth { margin: 0.4em 0 0.6em; }
+    .flow.growth div { font-size: 0.56em; }
+    .flow.growth div b { font-size: 2em; line-height: 1.1; }
+    .who-layout { display: grid; grid-template-columns: 1fr 250px; gap: 1.2em; align-items: start; }
+    .who-layout p, .who-layout li { font-size: 0.7em; }
+    .reveal .who-layout img { width: 100%; margin: 0; border: 1px solid var(--rule); }
+    .take-home { display: grid; gap: 0.4em; margin-bottom: 0.7em; }
+    .take-home div { display: grid; grid-template-columns: 1.6em 1fr; align-items: center; background: var(--navy-soft); border-left: 4px solid var(--navy); padding: 0.35em 0.7em; }
+    .take-home span { font-size: 1.5em; font-weight: 800; color: var(--green-dark); line-height: 1; }
+    .reveal .take-home p { font-size: 0.68em; margin: 0; }
+    .take-home + ul li { font-size: 0.72em; }
+
+    /* Section dividers */
+    .reveal .divider-slide { background: var(--navy); }
+    .reveal .slides section.divider-slide { padding-left: 1.2em; }
+    .reveal .divider-slide h2 { color: white; font-size: 2em; margin-top: 0.2em; }
+    .reveal .divider-slide p { color: #a6dbe1; }
+    .reveal .slides section.divider-slide::before { color: #9fb3c6; left: 4em; }
+    .divider-letter { display: block; margin-top: 1.1em; font-size: 4.5em; font-weight: 800; line-height: 1; color: var(--green); }
+
+    /* Lettered boxes */
+    .part-letter { display: block; font-size: 2.2em; font-weight: 800; color: var(--green); line-height: 1; }
+    .three-parts .part-source { color: var(--navy); font-weight: 600; margin-top: 0.6em; }
     /* WHO guidance slides */
     .topic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45em; margin-top: 0.4em; }
     .topic-grid div { background: var(--navy-soft); border-left: 4px solid var(--navy); padding: 0.45em 0.6em; font-size: 0.55em; line-height: 1.35; }
@@ -405,8 +450,9 @@
         <p>By the end of this lecture, you will understand:</p>
         <ul>
           <li>What makes a model fit for purpose in public health decision making</li>
-          <li>The Lancet Commission reporting guidelines for transparent and reproducible modelling</li>
           <li>How to use the WHO IVIR framework to appraise model quality and policy relevance</li>
+          <li>How to judge whether the data are sufficient to fit a model and inform its parameters</li>
+          <li>What reporting guidelines ask for, and why results should be reproducible from a shared repository</li>
         </ul>
       </section>
 
@@ -428,35 +474,186 @@
         </div>
       </section>
 
-      <!-- Placeholder slides -->
-      <!-- Two parts of a good model -->
+      <!-- Is this a good model? Numbers come from ebola-seir-fit.R -->
       <section>
-        <h2>A good model needs two things</h2>
-        <div class="concept-grid two-parts">
+        <h2>Is this a good model?</h2>
+        <div class="ebola-layout">
+          <div>
+            <p class="fig-label">The model</p>
+            <figure><svg viewBox="-7 0 366 100" role="img" aria-label="SEIR model: susceptible people become exposed at a rate set by R0, infectious after 6.3 days on average, and removed after a further 9.0 days.">
+              <rect x="1" y="20" width="62" height="54" fill="#ccdceb" stroke="#002552" stroke-width="2"/><text x="32" y="55" text-anchor="middle" font-size="24" font-weight="700" fill="#002552">S</text><text x="32" y="94" text-anchor="middle" font-size="13.5" fill="#5e676c">Susceptible</text>
+              <rect x="97" y="20" width="62" height="54" fill="#ccdceb" stroke="#002552" stroke-width="2"/><text x="128" y="55" text-anchor="middle" font-size="24" font-weight="700" fill="#002552">E</text><text x="128" y="94" text-anchor="middle" font-size="13.5" fill="#5e676c">Exposed</text>
+              <rect x="193" y="20" width="62" height="54" fill="#d9f0f2" stroke="#0d9aa9" stroke-width="2"/><text x="224" y="55" text-anchor="middle" font-size="24" font-weight="700" fill="#002552">I</text><text x="224" y="94" text-anchor="middle" font-size="13.5" fill="#5e676c">Infectious</text>
+              <rect x="289" y="20" width="62" height="54" fill="#ccdceb" stroke="#002552" stroke-width="2"/><text x="320" y="55" text-anchor="middle" font-size="24" font-weight="700" fill="#002552">R</text><text x="320" y="94" text-anchor="middle" font-size="13.5" fill="#5e676c">Removed</text>
+              <path d="M66,47 H87" stroke="#5e676c" stroke-width="2.5"/><path d="M85,41 L95,47 L85,53 Z" fill="#5e676c"/><text x="80" y="13" text-anchor="middle" font-size="14" font-weight="600" fill="#0a7f8c">R₀</text>
+              <path d="M162,47 H183" stroke="#5e676c" stroke-width="2.5"/><path d="M181,41 L191,47 L181,53 Z" fill="#5e676c"/><text x="176" y="13" text-anchor="middle" font-size="14" font-weight="600" fill="#0a7f8c">6.3 d</text>
+              <path d="M258,47 H279" stroke="#5e676c" stroke-width="2.5"/><path d="M277,41 L287,47 L277,53 Z" fill="#5e676c"/><text x="272" y="13" text-anchor="middle" font-size="14" font-weight="600" fill="#0a7f8c">9.0 d</text>
+            </svg></figure>
+            <p class="fig-label">Assumptions</p>
+            <ul>
+              <li><strong>Latent period 6.3 days</strong><br>Bundibugyo virus, Uganda 2007</li>
+              <li><strong>Infectious period 9.0 days</strong><br>from a generation time of 15.3 days: Zaire virus, West Africa</li>
+              <li>Everyone is susceptible and mixes at random</li>
+              <li>All cases are confirmed, without delay</li>
+              <li>Transmission stays constant</li>
+            </ul>
+            <p class="fig-label">Fitted to data</p>
+            <p class="ebola-fit"><strong>R<sub>0</sub> = 1.16</strong> (95% interval 1.00 to 1.32)</p>
+          </div>
+          <div>
+            <p class="fig-label">Ebola (Bundibugyo), DR Congo, 2026</p>
+            <figure><svg viewBox="0 0 570 398" role="img" aria-label="Weekly confirmed Ebola cases from 30 May to 4 July 2026, between 181 and 287 per week, with the fitted model, and a projection rising to 380 cases per week by 1 August (95% interval 221 to 626).">
+              <text class="f-axis" x="44" y="357.0" text-anchor="end">0</text>
+              <line x1="52" y1="306.6" x2="566" y2="306.6" stroke="#e4e8eb"/>
+              <line x1="52" y1="261.1" x2="566" y2="261.1" stroke="#e4e8eb"/>
+              <text class="f-axis" x="44" y="266.1" text-anchor="end">200</text>
+              <line x1="52" y1="215.7" x2="566" y2="215.7" stroke="#e4e8eb"/>
+              <line x1="52" y1="170.3" x2="566" y2="170.3" stroke="#e4e8eb"/>
+              <text class="f-axis" x="44" y="175.3" text-anchor="end">400</text>
+              <line x1="52" y1="124.9" x2="566" y2="124.9" stroke="#e4e8eb"/>
+              <line x1="52" y1="79.4" x2="566" y2="79.4" stroke="#e4e8eb"/>
+              <text class="f-axis" x="44" y="84.4" text-anchor="end">600</text>
+              <line x1="52" y1="34.0" x2="566" y2="34.0" stroke="#e4e8eb"/>
+              <line x1="52" y1="352" x2="566" y2="352" stroke="#7c8a97"/>
+              <text class="f-axis" x="76.0" y="372" text-anchor="middle">30 May</text>
+              <text class="f-axis" x="179.6" y="372" text-anchor="middle">13 Jun</text>
+              <text class="f-axis" x="283.1" y="372" text-anchor="middle">27 Jun</text>
+              <text class="f-axis" x="386.7" y="372" text-anchor="middle">11 Jul</text>
+              <text class="f-axis" x="490.2" y="372" text-anchor="middle">25 Jul</text>
+              <text class="f-axis-title" x="0" y="14">New confirmed cases per week</text>
+              <text class="f-axis-title" x="566" y="394" text-anchor="end">Week ending (2026)</text>
+              <path d="M76.0,223.0 L127.8,217.5 L179.6,210.7 L231.3,201.2 L283.1,188.0 L334.9,171.2 L334.9,260.2 L283.1,264.3 L231.3,269.3 L179.6,274.8 L127.8,281.1 L76.0,287.9 Z" fill="#002552" opacity="0.16"/>
+              <path d="M76.0,250.7 L127.8,244.3 L179.6,237.1 L231.3,228.9 L283.1,219.8 L334.9,209.4 L334.9,233.0 L283.1,240.2 L231.3,247.5 L179.6,254.8 L127.8,261.6 L76.0,268.4 Z" fill="#002552" opacity="0.24"/>
+              <path d="M76.0,259.8 L127.8,253.4 L179.6,246.2 L231.3,238.4 L283.1,230.3 L334.9,221.2" fill="none" stroke="#002552" stroke-width="3"/>
+              <circle cx="76.0" cy="269.8" r="5.5" fill="#1c2833" stroke="#fff" stroke-width="1.5"/>
+              <circle cx="127.8" cy="246.2" r="5.5" fill="#1c2833" stroke="#fff" stroke-width="1.5"/>
+              <circle cx="179.6" cy="230.7" r="5.5" fill="#1c2833" stroke="#fff" stroke-width="1.5"/>
+              <circle cx="231.3" cy="251.6" r="5.5" fill="#1c2833" stroke="#fff" stroke-width="1.5"/>
+              <circle cx="283.1" cy="228.9" r="5.5" fill="#1c2833" stroke="#fff" stroke-width="1.5"/>
+              <circle cx="334.9" cy="221.6" r="5.5" fill="#1c2833" stroke="#fff" stroke-width="1.5"/>
+              <text class="f-legend" x="76.0" y="209.0">Model fit</text>
+              <text class="f-sub" x="127.8" y="321.1">Dots: reported data</text>
+              <g class="fragment">
+              <path d="M334.9,171.2 L386.7,152.1 L438.4,128.0 L490.2,98.5 L542.0,67.6 L542.0,251.6 L490.2,252.5 L438.4,255.2 L386.7,257.1 L334.9,260.2 Z" fill="#0d9aa9" opacity="0.16"/>
+              <path d="M334.9,209.4 L386.7,197.5 L438.4,184.4 L490.2,169.4 L542.0,153.5 L542.0,202.5 L490.2,210.7 L438.4,218.4 L386.7,225.7 L334.9,233.0 Z" fill="#0d9aa9" opacity="0.24"/>
+              <path d="M334.9,221.2 L386.7,212.1 L438.4,202.1 L490.2,191.2 L542.0,179.4" fill="none" stroke="#0d9aa9" stroke-width="3" stroke-dasharray="7 5"/>
+              <line x1="334.9" y1="34" x2="334.9" y2="352" stroke="#5e676c" stroke-dasharray="3 4"/>
+              <text class="f-key" x="342.9" y="48">4-week projection</text>
+              <text class="f-sub" x="342.9" y="321.1">1,377 new cases</text><text class="f-sub" x="342.9" y="340.1">(95% interval 946 to 2,001)</text>
+              </g>
+            </svg></figure>
+            <p class="source">Shading: 50% and 95% prediction intervals. Data: INSP situation reports, via <a href="https://github.com/vsbuffalo/ebola-bdbv-data" target="_blank">ebola-bdbv-data</a>. Latent period: <a href="https://wwwnc.cdc.gov/eid/article/16/12/10-0627_article" target="_blank">MacNeil et al. 2010</a>. Generation time: WHO Ebola Response Team, as used by <a href="https://virological.org/t/1042" target="_blank">Cuomo-Dannenburg &amp; Ghafari 2026</a>. <a href="ebola-seir-fit.R" target="_blank">Model code</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Same model and fit, projected to the end of 2026. Numbers come from ebola-seir-fit.R -->
+      <section>
+        <h2>Is this STILL a good model?</h2>
+        <div class="ebola-layout">
+          <div>
+            <p class="fig-label">The model</p>
+            <figure><svg viewBox="-7 0 366 100" role="img" aria-label="SEIR model: susceptible people become exposed at a rate set by R0, infectious after 6.3 days on average, and removed after a further 9.0 days.">
+              <rect x="1" y="20" width="62" height="54" fill="#ccdceb" stroke="#002552" stroke-width="2"/><text x="32" y="55" text-anchor="middle" font-size="24" font-weight="700" fill="#002552">S</text><text x="32" y="94" text-anchor="middle" font-size="13.5" fill="#5e676c">Susceptible</text>
+              <rect x="97" y="20" width="62" height="54" fill="#ccdceb" stroke="#002552" stroke-width="2"/><text x="128" y="55" text-anchor="middle" font-size="24" font-weight="700" fill="#002552">E</text><text x="128" y="94" text-anchor="middle" font-size="13.5" fill="#5e676c">Exposed</text>
+              <rect x="193" y="20" width="62" height="54" fill="#d9f0f2" stroke="#0d9aa9" stroke-width="2"/><text x="224" y="55" text-anchor="middle" font-size="24" font-weight="700" fill="#002552">I</text><text x="224" y="94" text-anchor="middle" font-size="13.5" fill="#5e676c">Infectious</text>
+              <rect x="289" y="20" width="62" height="54" fill="#ccdceb" stroke="#002552" stroke-width="2"/><text x="320" y="55" text-anchor="middle" font-size="24" font-weight="700" fill="#002552">R</text><text x="320" y="94" text-anchor="middle" font-size="13.5" fill="#5e676c">Removed</text>
+              <path d="M66,47 H87" stroke="#5e676c" stroke-width="2.5"/><path d="M85,41 L95,47 L85,53 Z" fill="#5e676c"/><text x="80" y="13" text-anchor="middle" font-size="14" font-weight="600" fill="#0a7f8c">R₀</text>
+              <path d="M162,47 H183" stroke="#5e676c" stroke-width="2.5"/><path d="M181,41 L191,47 L181,53 Z" fill="#5e676c"/><text x="176" y="13" text-anchor="middle" font-size="14" font-weight="600" fill="#0a7f8c">6.3 d</text>
+              <path d="M258,47 H279" stroke="#5e676c" stroke-width="2.5"/><path d="M277,41 L287,47 L277,53 Z" fill="#5e676c"/><text x="272" y="13" text-anchor="middle" font-size="14" font-weight="600" fill="#0a7f8c">9.0 d</text>
+            </svg></figure>
+            <p class="fig-label">Assumptions</p>
+            <ul>
+              <li><strong>Latent period 6.3 days</strong><br>Bundibugyo virus, Uganda 2007</li>
+              <li><strong>Infectious period 9.0 days</strong><br>from a generation time of 15.3 days: Zaire virus, West Africa</li>
+              <li>Everyone is susceptible and mixes at random</li>
+              <li>All cases are confirmed, without delay</li>
+              <li>Transmission stays constant</li>
+            </ul>
+            <p class="fig-label">Fitted to data</p>
+            <p class="ebola-fit"><strong>R<sub>0</sub> = 1.16</strong> (95% interval 1.00 to 1.32)</p>
+          </div>
+          <div>
+            <p class="fig-label">Ebola (Bundibugyo), DR Congo, 2026</p>
+            <figure><svg viewBox="0 0 570 398" role="img" aria-label="The same fitted model projected to 26 December 2026: the median rises from 288 to 1,656 cases per week, with a 95% interval in the last week from 255 to 9,920.">
+              <text class="f-axis" x="52" y="357.0" text-anchor="end">0</text>
+              <line x1="60" y1="288.4" x2="566" y2="288.4" stroke="#e4e8eb"/>
+              <text class="f-axis" x="52" y="293.4" text-anchor="end">2,000</text>
+              <line x1="60" y1="224.8" x2="566" y2="224.8" stroke="#e4e8eb"/>
+              <text class="f-axis" x="52" y="229.8" text-anchor="end">4,000</text>
+              <line x1="60" y1="161.2" x2="566" y2="161.2" stroke="#e4e8eb"/>
+              <text class="f-axis" x="52" y="166.2" text-anchor="end">6,000</text>
+              <line x1="60" y1="97.6" x2="566" y2="97.6" stroke="#e4e8eb"/>
+              <text class="f-axis" x="52" y="102.6" text-anchor="end">8,000</text>
+              <line x1="60" y1="34.0" x2="566" y2="34.0" stroke="#e4e8eb"/>
+              <text class="f-axis" x="52" y="39.0" text-anchor="end">10,000</text>
+              <line x1="60" y1="352" x2="566" y2="352" stroke="#7c8a97"/>
+              <text class="f-axis" x="68.0" y="372" text-anchor="middle">30 May</text>
+              <text class="f-axis" x="182.3" y="372" text-anchor="middle">18 Jul</text>
+              <text class="f-axis" x="296.7" y="372" text-anchor="middle">5 Sep</text>
+              <text class="f-axis" x="411.0" y="372" text-anchor="middle">24 Oct</text>
+              <text class="f-axis" x="566" y="372" text-anchor="end">26 Dec</text>
+              <text class="f-axis-title" x="0" y="14">New confirmed cases per week</text>
+              <text class="f-axis-title" x="566" y="394" text-anchor="end">Week ending (2026)</text>
+              <path d="M68.0,343.0 L84.3,342.6 L100.7,342.1 L117.0,341.4 L133.3,340.5 L149.7,339.3 L149.7,345.6 L133.3,345.9 L117.0,346.2 L100.7,346.6 L84.3,347.0 L68.0,347.5 Z" fill="#002552" opacity="0.16"/>
+              <path d="M68.0,344.9 L84.3,344.5 L100.7,344.0 L117.0,343.4 L133.3,342.7 L149.7,342.0 L149.7,343.7 L133.3,344.2 L117.0,344.7 L100.7,345.2 L84.3,345.7 L68.0,346.1 Z" fill="#002552" opacity="0.24"/>
+              <path d="M68.0,345.5 L84.3,345.1 L100.7,344.6 L117.0,344.1 L133.3,343.5 L149.7,342.8" fill="none" stroke="#002552" stroke-width="3"/>
+              <path d="M149.7,339.3 L166.0,338.0 L182.3,336.3 L198.7,334.3 L215.0,332.1 L231.3,329.5 L247.7,326.6 L264.0,322.9 L280.3,318.9 L296.7,314.2 L313.0,309.0 L329.3,303.2 L345.7,296.3 L362.0,287.7 L378.3,279.5 L394.7,268.7 L411.0,258.5 L427.3,243.3 L443.7,228.1 L460.0,211.8 L476.3,190.6 L492.7,166.5 L509.0,142.0 L525.3,109.7 L541.7,80.7 L558.0,36.5 L558.0,343.9 L541.7,344.1 L525.3,344.1 L509.0,344.0 L492.7,344.1 L476.3,344.1 L460.0,344.2 L443.7,344.2 L427.3,344.2 L411.0,344.1 L394.7,344.3 L378.3,344.4 L362.0,344.5 L345.7,344.4 L329.3,344.5 L313.0,344.5 L296.7,344.6 L280.3,344.6 L264.0,344.7 L247.7,344.8 L231.3,344.8 L215.0,345.0 L198.7,345.0 L182.3,345.2 L166.0,345.4 L149.7,345.6 Z" fill="#0d9aa9" opacity="0.16"/>
+              <path d="M149.7,342.0 L166.0,341.2 L182.3,340.3 L198.7,339.2 L215.0,338.1 L231.3,336.9 L247.7,335.5 L264.0,334.1 L280.3,332.4 L296.7,330.7 L313.0,328.7 L329.3,326.5 L345.7,324.2 L362.0,321.7 L378.3,319.0 L394.7,315.9 L411.0,312.6 L427.3,309.0 L443.7,305.2 L460.0,300.9 L476.3,296.2 L492.7,291.0 L509.0,285.4 L525.3,279.3 L541.7,272.8 L558.0,265.5 L558.0,320.6 L541.7,322.0 L525.3,323.7 L509.0,325.0 L492.7,326.5 L476.3,327.8 L460.0,329.0 L443.7,330.2 L427.3,331.2 L411.0,332.3 L394.7,333.3 L378.3,334.3 L362.0,335.1 L345.7,336.0 L329.3,336.8 L313.0,337.6 L296.7,338.3 L280.3,339.0 L264.0,339.7 L247.7,340.3 L231.3,340.9 L215.0,341.5 L198.7,342.1 L182.3,342.7 L166.0,343.2 L149.7,343.7 Z" fill="#0d9aa9" opacity="0.24"/>
+              <path d="M149.7,342.8 L166.0,342.2 L182.3,341.5 L198.7,340.7 L215.0,339.9 L231.3,339.1 L247.7,338.1 L264.0,337.1 L280.3,336.0 L296.7,334.9 L313.0,333.6 L329.3,332.3 L345.7,330.9 L362.0,329.3 L378.3,327.7 L394.7,325.9 L411.0,324.0 L427.3,322.0 L443.7,319.8 L460.0,317.6 L476.3,315.0 L492.7,312.2 L509.0,309.4 L525.3,306.2 L541.7,303.1 L558.0,299.3" fill="none" stroke="#0d9aa9" stroke-width="3" stroke-dasharray="7 5"/>
+              <circle cx="68.0" cy="346.2" r="4.5" fill="#1c2833" stroke="#fff" stroke-width="1.2"/>
+              <circle cx="84.3" cy="344.6" r="4.5" fill="#1c2833" stroke="#fff" stroke-width="1.2"/>
+              <circle cx="100.7" cy="343.5" r="4.5" fill="#1c2833" stroke="#fff" stroke-width="1.2"/>
+              <circle cx="117.0" cy="345.0" r="4.5" fill="#1c2833" stroke="#fff" stroke-width="1.2"/>
+              <circle cx="133.3" cy="343.4" r="4.5" fill="#1c2833" stroke="#fff" stroke-width="1.2"/>
+              <circle cx="149.7" cy="342.9" r="4.5" fill="#1c2833" stroke="#fff" stroke-width="1.2"/>
+              <line x1="149.7" y1="34" x2="149.7" y2="352" stroke="#5e676c" stroke-dasharray="3 4"/>
+              <text class="f-legend" x="68.0" y="304.3">Model fit</text>
+              <text class="f-key" x="159.7" y="50">Projection to the end of 2026</text>
+              <text class="f-sub" x="159.7" y="74">20,300 new cases</text><text class="f-sub" x="159.7" y="93">(95% interval 6,300 to 75,900)</text>
+            </svg></figure>
+            <p class="source">Shading: 50% and 95% prediction intervals. Data: INSP situation reports, via <a href="https://github.com/vsbuffalo/ebola-bdbv-data" target="_blank">ebola-bdbv-data</a>. Latent period: <a href="https://wwwnc.cdc.gov/eid/article/16/12/10-0627_article" target="_blank">MacNeil et al. 2010</a>. Generation time: WHO Ebola Response Team, as used by <a href="https://virological.org/t/1042" target="_blank">Cuomo-Dannenburg &amp; Ghafari 2026</a>. <a href="ebola-seir-fit.R" target="_blank">Model code</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Three parts of a good model -->
+      <section>
+        <h2>Any good model needs</h2>
+        <div class="concept-grid three-parts">
           <div class="concept-box">
             <span class="part-letter">A</span>
-            <h3>Transparent reporting</h3>
-            <p>Reported so that others can assess whether it is indeed a good model: data, structure, assumptions, parameters, code, validation and uncertainty.</p>
-            <p class="part-source">&rarr; Lancet Commission reporting guidelines</p>
+            <h3>The right question</h3>
+            <p>It addresses the question that matters for the decision, so its results can be understood and weighed in that context.</p>
+            <p class="part-source">&rarr; WHO guidance on using modelling for decision-making (vaccines)</p>
           </div>
           <div class="concept-box">
             <span class="part-letter">B</span>
-            <h3>Interpretable for the question</h3>
-            <p>Its results can be understood and weighed in the context of the specific decision it is meant to inform.</p>
-            <p class="part-source">&rarr; WHO guidance on using modelling for decision-making (vaccines)</p>
+            <h3>Sufficient data</h3>
+            <p>There is enough good data to fit the model to, and to inform the parameters that are not fitted.</p>
+            <p class="part-source">&rarr; The right data to inform the question</p>
+          </div>
+          <div class="concept-box">
+            <span class="part-letter">C</span>
+            <h3>Transparent reporting</h3>
+            <p>Others can see what was done, judge whether it is a good model, and reproduce the results.</p>
+            <p class="part-source">&rarr; Reporting guidelines and a repository that reproduces the results</p>
           </div>
         </div>
-        <div class="highlight-box">A model can be technically excellent and still not help a decision, or answer the right question in a way nobody can check.</div>
+        <div class="highlight-box compact">A technically excellent model can still answer the wrong question, rest on too little data, or be impossible to check.</div>
       </section>
 
-      <section>
-        <h2>The Lancet Commission reporting guidelines</h2>
-        <p>Slide content to follow.</p>
+      <!-- A. The right question: WHO IVIR guidance, chapter 5 -->
+      <section class="divider-slide" data-part="A. The right question">
+        <span class="divider-letter">A</span>
+        <h2>The right question</h2>
+        <p>Does the model answer what we need to decide?</p>
       </section>
 
-      <!-- WHO IVIR guidance, chapter 5 -->
-      <section>
+      <section data-part="A. The right question">
         <h2>WHO guidance: interpreting and evaluating models</h2>
+        <div class="who-layout">
+          <div>
         <p>WHO and IVIR-AC guidance for NITAGs, EPI managers and partners on using modelling evidence for immunization decisions. Written for vaccines, but the principles apply to most policy-facing models.</p>
         <ul>
           <li>Models are <strong>one piece</strong> of the evidence base: read them alongside assumptions, local context, operational constraints and other data</li>
@@ -464,22 +661,13 @@
           <li>All models have limitations: outputs may be quantitatively off but still <strong>qualitatively informative</strong></li>
           <li>Interpretation is <strong>iterative</strong> and evolves as data and circumstances change</li>
         </ul>
-        <p class="source">Source: WHO. <a href="https://iris.who.int/server/api/core/bitstreams/b9815b79-c035-4229-aa0b-3d78b1685fb4/content" target="_blank">Guidance for using modelling for immunization decision-making</a>, 2026, chapter 5.</p>
+          </div>
+          <a href="https://iris.who.int/server/api/core/bitstreams/b9815b79-c035-4229-aa0b-3d78b1685fb4/content" target="_blank"><img src="who-guidance-cover.jpg" alt="Cover of the WHO report Guidance for using modelling for immunization decision-making"></a>
+        </div>
+        <p class="source">Source: WHO. <a href="https://iris.who.int/server/api/core/bitstreams/b9815b79-c035-4229-aa0b-3d78b1685fb4/content" target="_blank">Guidance for using modelling for immunization decision-making</a>, 2025, chapter 5.</p>
       </section>
 
-      <section>
-        <h2>Is the model relevant to the question?</h2>
-        <div class="example-box">
-          <strong>HPV example.</strong> A NITAG asks: what is the health impact of HPV vaccination in specific age groups, with one versus two doses? It finds a published model of HPV vaccination of girls aged 9&ndash;12, fitted to a neighbouring country with similar demography.
-        </div>
-        <div class="concept-grid">
-          <div class="concept-box"><h3>Relevant</h3><p>Coverage levels, target ages and demography match the setting.</p></div>
-          <div class="concept-box"><h3>Watch out</h3><p>The model vaccinates girls only, whereas the policy question may include boys. Interpret results in light of this difference.</p></div>
-        </div>
-        <p class="source">Source: WHO. <a href="https://iris.who.int/server/api/core/bitstreams/b9815b79-c035-4229-aa0b-3d78b1685fb4/content" target="_blank">Guidance for using modelling for immunization decision-making</a>, 2026, chapter 5.</p>
-      </section>
-
-      <section>
+      <section data-part="A. The right question">
         <h2>Start from the outcome of interest</h2>
         <div class="flow">
           <div><b>Outcome of interest</b>The estimate that answers the policy question (e.g. cervical cancer cases averted)</div>
@@ -494,10 +682,130 @@
           <div><b>4. Interpret for the policy question</b>Versus status quo; fit to data; epidemiological sense; overlapping or separate uncertainty intervals.</div>
         </div>
         <div class="highlight-box compact"><span class="tag tag-who">WHO guidance</span> Start from the outcome of interest, evaluate its key drivers, and repeat until you find a <b>fatal flaw</b> or are confident the <b>key drivers</b> are captured.</div>
-        <div class="question-card compact"><span class="tag tag-own">My view</span> Work backwards along the most influential paths: far more efficient than checking every component from the start.</div>
-        <p class="source">Source: WHO. <a href="https://iris.who.int/server/api/core/bitstreams/b9815b79-c035-4229-aa0b-3d78b1685fb4/content" target="_blank">Guidance for using modelling for immunization decision-making</a>, 2026, chapter 5.</p>
+        <p class="source">Source: WHO. <a href="https://iris.who.int/server/api/core/bitstreams/b9815b79-c035-4229-aa0b-3d78b1685fb4/content" target="_blank">Guidance for using modelling for immunization decision-making</a>, 2025, chapter 5.</p>
       </section>
 
+      <!-- B. Sufficient data. Numbers come from ebola-seir-fit.R -->
+      <section data-part="A. The right question">
+        <h2>The same steps for HPV vaccination</h2>
+        <div class="flow">
+          <div><b>Outcome of interest</b>Cervical cancer cases averted, by target age group and with one or two doses</div>
+          <div><b>Key drivers</b>Vaccine efficacy by HPV type, sexual mixing between age groups, progression from lesion to cancer</div>
+          <div><b>Check each driver</b>In a published model from a neighbouring country with similar demography</div>
+          <div><b>Interpret</b>Which age group and schedule should the country choose?</div>
+        </div>
+        <div class="topic-grid">
+          <div><b>1. Methods &amp; assumptions</b>Structure is appropriate. But only girls are vaccinated, whereas the policy question includes boys.</div>
+          <div><b>2. Data quality &amp; relevance</b>Deaths come from a cancer registry, without a quality assessment. Incidence is worked out backwards from case fatality.</div>
+          <div><b>3. Uncertainty</b>Deterministic, with uncertainty only from the fitting: too narrow. The ranking of scenarios holds in sensitivity analyses.</div>
+          <div><b>4. Interpret for the policy question</b>One dose at 9&ndash;10 years averts most cases over 100 years, and its interval does not overlap with the others.</div>
+        </div>
+        <div class="highlight-box compact"><span class="tag tag-who">Verdict</span> No fatal flaw, but read with caution: useful for choosing the <b>age group</b>, not for deciding whether to <b>include boys</b>.</div>
+        <p class="source">Source: WHO. <a href="https://iris.who.int/server/api/core/bitstreams/b9815b79-c035-4229-aa0b-3d78b1685fb4/content" target="_blank">Guidance for using modelling for immunization decision-making</a>, 2025, chapter 5.</p>
+      </section>
+
+      <section class="divider-slide" data-part="B. Sufficient data">
+        <span class="divider-letter">B</span>
+        <h2>Sufficient data</h2>
+        <p>Do we have the right data to inform the question?</p>
+      </section>
+
+      <section data-part="B. Sufficient data">
+        <h2>Models need data for two purposes</h2>
+        <div class="concept-grid data-two">
+          <div class="concept-box"><h3>To fit to</h3>
+            <p>Observations the model should reproduce, used to estimate what we do not know.</p>
+            <p><strong>Ebola example:</strong> six weeks of confirmed cases, used to estimate R<sub>0</sub>.</p>
+            <p><strong>Ask:</strong> is there enough to pin down what is estimated? Is it the outcome we care about?</p>
+          </div>
+          <div class="concept-box"><h3>To inform parameters</h3>
+            <p>Evidence from other studies for values that are fixed or given a prior.</p>
+            <p><strong>Ebola example:</strong> the latent period (Bundibugyo, Uganda) and the generation time (Zaire virus, West Africa).</p>
+            <p><strong>Ask:</strong> same pathogen, population and period? Is its uncertainty carried forward?</p>
+          </div>
+        </div>
+        <div class="highlight-box">What counts as sufficient depends on the question: a four-week projection needs less than a comparison of interventions.</div>
+      </section>
+
+      <!-- Frugal models: how much complexity do the data support? -->
+      <section data-part="B. Sufficient data">
+        <h2>Which data are sufficient?</h2>
+        <div class="concept-grid data-two">
+          <div class="concept-box"><h3>The next four weeks?</h3>
+            <p><strong>Recent case numbers are enough.</strong> We only extrapolate the current trend, so how transmission works hardly matters.</p>
+          </div>
+          <div class="concept-box"><h3>How big will it get?</h3>
+            <p><strong>Case numbers are not enough.</strong> We also need to know how the virus transmits, and how immunity builds up and slows the spread.</p>
+          </div>
+        </div>
+        <table class="data-table suff-table">
+          <tr><th>Same Ebola case data, different generation time</th><th>R<sub>0</sub></th><th>Cases over the next four weeks</th><th>Share of people eventually infected</th></tr>
+          <tr><td><b>9.6 days</b>: early estimate, later replaced</td><td>1.10</td><td>1,376 (935 to 2,015)</td><td><b>18%</b> (0 to 31%)</td></tr>
+          <tr><td><b>15.3 days</b>: Zaire virus, West Africa</td><td>1.16</td><td>1,377 (946 to 2,001)</td><td><b>26%</b> (0 to 44%)</td></tr>
+          <tr><td><b>21 days</b>: what if?</td><td>1.22</td><td>1,379 (941 to 2,006)</td><td><b>34%</b> (0 to 54%)</td></tr>
+        </table>
+        <div class="highlight-box compact">The four-week projection is the same each time, but the eventual size almost doubles. The case data cannot tell us which is right.</div>
+        <p class="source">Brackets: 95% intervals. Eventual size if nothing changes and everyone mixes at random. Generation times: <a href="https://virological.org/t/1042" target="_blank">Cuomo-Dannenburg &amp; Ghafari 2026</a>. <a href="ebola-seir-fit.R" target="_blank">Model code</a>.</p>
+      </section>
+
+      <section data-part="B. Sufficient data">
+        <h2>Frugal models: easier to trust</h2>
+        <p>Every detail we add to a model multiplies what others have to understand:</p>
+        <div class="flow growth">
+          <div><b>4</b>compartments: a simple SEIR model</div>
+          <div><b>64</b>with 16 age groups</div>
+          <div><b>192</b>and three vaccination states</div>
+          <div><b>1,920</b>and ten regions</div>
+        </div>
+        <div class="concept-grid data-two">
+          <div class="concept-box"><h3>The cost of complexity</h3>
+            <p>More assumptions to explain and more parameters that need data.</p>
+            <p>Harder to see what drives the result, and easier to miss an error.</p>
+            <p><strong>What decision makers cannot follow, they have to take on faith.</strong></p>
+          </div>
+          <div class="concept-box"><h3>Add detail only if</h3>
+            <p>the question needs it, for example age groups to decide whom to vaccinate,</p>
+            <p>there are data to inform it,</p>
+            <p>and it changes the answer.</p>
+          </div>
+        </div>
+        <div class="highlight-box compact">Start simple. If a complex model is needed, show that a simpler one gives a similar answer, or explain why it does not.</div>
+      </section>
+
+      <!-- C. Transparent reporting -->
+      <section class="divider-slide" data-part="C. Transparent reporting">
+        <span class="divider-letter">C</span>
+        <h2>Transparent reporting</h2>
+        <p>Can others understand, check and reproduce it?</p>
+      </section>
+
+      <section data-part="C. Transparent reporting">
+        <h2>What do reporting guidelines ask for?</h2>
+        <table class="data-table guide-table">
+          <tr><th>Guideline</th><th>Written for</th><th>Key features</th></tr>
+          <tr><td><b><a href="https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1003793" target="_blank">EPIFORGE 2020</a></b></td><td>Epidemic forecasts and predictions</td><td>State where the data come from; share data and code, or explain why not</td></tr>
+          <tr><td><b><a href="https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1002056" target="_blank">GATHER</a></b> (2016)</td><td>Global health estimates</td><td>18 items; input data accessible online; availability of code seen as essential</td></tr>
+          <tr><td><b><a href="https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0008033" target="_blank">PRIME-NTD</a></b> (2020)</td><td>Policy models of neglected tropical diseases</td><td>Five principles, including full documentation of the code and of all data used</td></tr>
+          <tr><td><b><a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1010856" target="_blank">Reproducibility checklist</a></b> (2023)</td><td>Computational infectious disease models</td><td>22 elements, from software environment and code to data and analysis steps</td></tr>
+          <tr><td><b><a href="https://doi.org/10.1136/bmj-2021-067975" target="_blank">CHEERS 2022</a></b></td><td>Health economic evaluations</td><td>The standard when a model feeds a cost-effectiveness analysis</td></tr>
+        </table>
+        <div class="highlight-box compact"><b>Still to come:</b> the Lancet Commission on strengthening the use of epidemiological modelling is also working on this gap. Until then there is no single agreed standard: a 2025 review found 53 articles giving guidance.</div>
+        <p class="source">Review: <a href="https://doi.org/10.1186/s12879-025-12211-8" target="_blank">Chaturvedi et al., BMC Infectious Diseases 2025</a>.</p>
+      </section>
+
+      <section data-part="C. Transparent reporting">
+        <h2>What we really want: a repository that reproduces the results</h2>
+        <div class="topic-grid repo-grid">
+          <div><b>All the code</b>From raw input to every figure and number in the paper</div>
+          <div><b>The minimal data</b>Just what is needed to run it; aggregated or synthetic if the originals are confidential</div>
+          <div><b>Parameters with sources</b>Every value, its uncertainty and where it comes from, in one place</div>
+          <div><b>One command to run</b>A short README, package versions and a fixed random seed</div>
+          <div><b>A fixed version</b>A tagged release with a DOI that matches the publication</div>
+          <div><b>An open licence</b>So that others may check, reuse and adapt it</div>
+        </div>
+      </section>
+
+      <!-- Putting it together: pitfalls, WHO IVIR guidance, chapter 5 -->
       <section>
         <h2>Common pitfalls when reading results</h2>
         <div class="topic-grid pitfalls">
@@ -507,34 +815,21 @@
           <div><b>Counterintuitive results</b>Consult modellers and disease experts: is it a genuine insight or an error?</div>
         </div>
         <div class="question-card">Reassuring: in the HPV example, the ranking of scenarios did not change in sensitivity analyses.</div>
-        <p class="source">Source: WHO. <a href="https://iris.who.int/server/api/core/bitstreams/b9815b79-c035-4229-aa0b-3d78b1685fb4/content" target="_blank">Guidance for using modelling for immunization decision-making</a>, 2026, chapter 5.</p>
-      </section>
-
-      <section>
-        <h2>From model results to action</h2>
-        <div class="topic-grid three">
-          <div><b>Generalisability</b>Vaccine characteristics usually transfer. Demography, transmission, health-seeking and health systems often do not (e.g. hepatitis A burden in adults rather than children).</div>
-          <div><b>Feasibility</b>Does it fit the existing EPI schedule? Timeline, affordable financing, public buy-in.</div>
-          <div><b>Equity</b>Access for hard-to-reach groups, non-health effects, stigma.</div>
-        </div>
-        <p style="margin-top:0.6em"><strong>Define success at the outset</strong>, then evaluate short and long term:</p>
-        <ul>
-          <li><strong>Valorisation:</strong> was the model useful to its audience and did it influence the decision?</li>
-          <li><strong>Predictive validity:</strong> do observed outcomes fall within the model's uncertainty range?</li>
-          <li><strong>Procedural:</strong> was it built and reported to best-practice standards (e.g. GATHER, CHEERS, EPIFORGE)?</li>
-        </ul>
-        <p class="source">Source: WHO. <a href="https://iris.who.int/server/api/core/bitstreams/b9815b79-c035-4229-aa0b-3d78b1685fb4/content" target="_blank">Guidance for using modelling for immunization decision-making</a>, 2026, chapter 5.</p>
-      </section>
-
-      <!-- Frugal models / model complexity -->
-      <section>
-        <h2>Frugal models: how complex should a model be?</h2>
-        <p>Slide content to follow.</p>
+        <p class="source">Source: WHO. <a href="https://iris.who.int/server/api/core/bitstreams/b9815b79-c035-4229-aa0b-3d78b1685fb4/content" target="_blank">Guidance for using modelling for immunization decision-making</a>, 2025, chapter 5.</p>
       </section>
 
       <section>
         <h2>Key take-home messages</h2>
-        <p>Slide content to follow.</p>
+        <div class="take-home">
+          <div><span>A</span><p><strong>Start from the question.</strong> A model is good for a purpose, not in general. Work back from the outcome that matters to its key drivers.</p></div>
+          <div><span>B</span><p><strong>Ask whether the data can answer it.</strong> A short-term trend needs recent cases. The eventual size also needs transmission and immunity.</p></div>
+          <div><span>C</span><p><strong>Ask for code and data.</strong> Guidelines help, but the best proof is a repository that reproduces the results.</p></div>
+        </div>
+        <ul>
+          <li>A good fit does not make a good model</li>
+          <li>Keep it as simple as the question allows: people trust what they can understand</li>
+          <li>No model is the only evidence: read it alongside local context and other data</li>
+        </ul>
       </section>
       <!-- Final slide: what's next -->
       <section>
@@ -555,8 +850,8 @@
       center: false,
       transition: 'slide'
     });
-    // Hide the small corner logo on the title slide, which shows its own.
-    const syncTitleLogo = () => document.body.classList.toggle('on-title-slide', Reveal.getCurrentSlide()?.classList.contains('title-slide'));
+    // Hide the small corner logo on the title slide, which shows its own, and on the dark section slides.
+    const syncTitleLogo = () => document.body.classList.toggle('on-title-slide', Reveal.getCurrentSlide()?.matches('.title-slide, .divider-slide'));
     Reveal.on('ready', syncTitleLogo);
     Reveal.on('slidechanged', syncTitleLogo);
   </script>
