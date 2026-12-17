@@ -37,7 +37,8 @@ Prospective participants arrive from the IDD site, CCGH and MScIH pages or colle
 - Official spelling "Charité Center for Global Health"; CCGH navy `#002552` with teal `#0d9aa9` (`#0a7682` for small text), shared with the IDD site.
 - Titles (Prof., Dr.) on faculty cards; plain names in running text; no middle names except Adriana Tibaduiza Torres.
 - UK English, plain register, no em dashes, no marketing clichés.
-- The user has made a minimal, professional direction binding across the three sister sites (IDD, B-IDDE, course): no gradients, drop shadows, glass, pills, hover lifts, scroll reveals, eyebrow labels, side-tab borders, icon tiles or numbered section labels; system font stack with semibold headings (a self-hosted title font is undecided; no serif).
+- The user has made a minimal, professional direction binding across the three sister sites (IDD, B-IDDE, course): no gradients, drop shadows, glass, pills, eyebrow labels, side-tab borders, icon tiles or numbered section labels; system font stack with semibold headings (a self-hosted title font is undecided; no serif).
+- Motion on the course site: small hover lifts and one-off scroll reveals are allowed in small amounts (user's decision, December 2026), always switched off for reduced motion. The sister sites keep the stricter rule: no hover lifts or scroll reveals.
 
 ## Evidence on Hand
 

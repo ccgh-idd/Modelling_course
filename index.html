@@ -198,6 +198,7 @@
 
     /* 44px tall touch targets; the text itself does not move */
     .nav-links a {
+      position: relative;
       display: inline-flex;
       align-items: center;
       min-height: 44px;
@@ -205,21 +206,40 @@
       font-weight: 400;
       text-decoration: none;
       color: var(--text);
+      transition: color 0.2s ease;
+    }
+
+    /* Underline that grows from the left on hover and for the current section */
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 5px;
+      height: 2px;
+      background: var(--secondary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-links a.current::after {
+      transform: scaleX(1);
     }
 
     @media (hover: hover) {
       .nav-links a:hover {
         color: var(--secondary-text);
       }
+
+      .nav-links a:hover::after {
+        transform: scaleX(1);
+      }
     }
 
     /* Section currently on screen */
     .nav-links a.current {
       color: var(--primary);
-      text-decoration: underline;
-      text-decoration-color: var(--secondary);
-      text-decoration-thickness: 2px;
-      text-underline-offset: 8px;
     }
 
     /* Hero */
@@ -327,26 +347,14 @@
     .sir-chart .label-i { fill: var(--secondary-text); }
     .sir-chart .label-r { fill: var(--text-light); }
 
-    /* Each curve draws once on load */
-    .sir-chart .curve {
-      stroke-dasharray: 1;
-      stroke-dashoffset: 1;
-      animation: draw-curve 1.6s ease-out forwards;
-    }
+    /* The epidemic unfolds once on load (see drawSIR): a dot leads each curve, then the labels fade in */
+    .sir-chart .lead-dot { transition: opacity 0.4s ease; }
+    .sir-chart .dot-s { fill: var(--primary); }
+    .sir-chart .dot-i { fill: var(--secondary); }
+    .sir-chart .dot-r { fill: var(--text-light); }
+    .sir-chart .curve-label { transition: opacity 0.5s ease; }
 
-    .sir-chart .curve-i { animation-delay: 0.15s; }
-    .sir-chart .curve-r { animation-delay: 0.3s; }
-
-    @keyframes draw-curve {
-      to { stroke-dashoffset: 0; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .sir-chart .curve {
-        animation: none;
-        stroke-dashoffset: 0;
-      }
-    }
+    .sir-chart .is-hidden { opacity: 0; }
 
     /* Sections */
     .section {
@@ -492,12 +500,14 @@
       line-height: 1.3;
       text-align: left;
       cursor: pointer;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease, translate 0.2s ease;
     }
 
     @media (hover: hover) {
       .tile:hover {
         background: var(--bg);
         box-shadow: inset 0 0 0 1px var(--kind-edge);
+        translate: 0 -3px;
       }
     }
 
@@ -536,6 +546,7 @@
     }
 
     .faculty-trigger {
+      position: relative;
       display: block;
       width: 100%;
       padding: 0;
@@ -545,6 +556,7 @@
       text-align: left;
       color: inherit;
       cursor: pointer;
+      transition: translate 0.2s ease;
     }
 
     .faculty-frame {
@@ -586,6 +598,21 @@
     }
 
     @media (hover: hover) {
+      .faculty-trigger:hover {
+        translate: 0 -3px;
+      }
+
+      /* Covers the gap left by the lift, so the hover does not flicker at the bottom edge */
+      .tile:hover::after,
+      .faculty-trigger:hover::after {
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        height: 4px;
+      }
+
       .faculty-trigger:hover .faculty-photo {
         transform: scale(1.04);
       }
@@ -611,6 +638,13 @@
       }
     }
 
+    /* Content still below the screen, waiting to fade in on scroll (class set by script only) */
+    @media screen {
+      .reveal-wait {
+        opacity: 0;
+      }
+    }
+
     /* Dialogs for faculty profiles and session details */
     dialog {
       width: min(660px, calc(100% - 2rem));
@@ -632,6 +666,34 @@
 
     dialog::backdrop {
       background: var(--backdrop);
+    }
+
+    /* Dialogs fade in with a short rise and fade out again; older browsers simply show and hide them */
+    dialog,
+    dialog::backdrop {
+      opacity: 0;
+      transition: opacity 0.22s ease, transform 0.22s ease, overlay 0.22s allow-discrete, display 0.22s allow-discrete;
+    }
+
+    dialog {
+      transform: translateY(12px);
+    }
+
+    dialog[open],
+    dialog[open]::backdrop {
+      opacity: 1;
+      transform: none;
+    }
+
+    @starting-style {
+      dialog[open],
+      dialog[open]::backdrop {
+        opacity: 0;
+      }
+
+      dialog[open] {
+        transform: translateY(12px);
+      }
     }
 
     .dialog-bar {
@@ -905,6 +967,22 @@
       html {
         scroll-behavior: auto;
       }
+
+      .nav-links a,
+      .nav-links a::after,
+      .tile,
+      .faculty-trigger,
+      .sir-chart .curve-label,
+      .sir-chart .lead-dot,
+      dialog,
+      dialog::backdrop {
+        transition: none;
+      }
+
+      .tile:hover,
+      .faculty-trigger:hover {
+        translate: none;
+      }
     }
   </style>
 </head>
@@ -1005,7 +1083,7 @@
     </div>
   </footer>
 
-  <script src="course-data.js?v=2026-11-05a"></script>
+  <script src="course-data.js?v=2026-12-17"></script>
   <script src="faculty-data.js?v=2026-10-15e"></script>
   <script>
     const { sessions, year, dates, weekSections, schedule } = window.courseData;
@@ -1200,14 +1278,81 @@
       document.getElementById("sir-chart").innerHTML = `
         <line class="axis" x1="${left}" y1="${bottom}" x2="${right}" y2="${bottom}"></line>
         <text class="axis-label" x="${right}" y="${bottom + 22}" text-anchor="end">Time</text>
-        <path class="curve curve-s" pathLength="1" d="${path("S")}"></path>
-        <path class="curve curve-i" pathLength="1" d="${path("I")}"></path>
-        <path class="curve curve-r" pathLength="1" d="${path("R")}"></path>
+        <clipPath id="sir-clip"><rect x="0" y="0" width="520" height="320"></rect></clipPath>
+        <g id="sir-curves">
+        <path class="curve curve-s" d="${path("S")}"></path>
+        <path class="curve curve-i" d="${path("I")}"></path>
+        <path class="curve curve-r" d="${path("R")}"></path>
+        </g>
         <text class="curve-label label-s" x="${right + 10}" y="${y(last.S) + 4}">Susceptible</text>
         <text class="curve-label label-r" x="${right + 10}" y="${y(last.R) + 4}">Recovered</text>
         <text class="curve-label label-i" x="${x(peak.t) - 30}" y="${y(peak.I) - 6}" text-anchor="end">Infected</text>
       `;
 
+      // Let the epidemic unfold once: all three curves advance together in time.
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const chart = document.getElementById("sir-chart");
+      const curves = document.getElementById("sir-curves");
+      const clip = chart.querySelector("#sir-clip rect");
+      const labels = [...chart.querySelectorAll(".curve-label")];
+      const infectedLabel = chart.querySelector(".label-i");
+      const dots = ["S", "I", "R"].map((key) => {
+        const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dot.setAttribute("class", `lead-dot dot-${key.toLowerCase()}`);
+        dot.setAttribute("r", "4.5");
+        chart.append(dot);
+        return { key, dot };
+      });
+      labels.forEach((label) => label.classList.add("is-hidden"));
+      curves.setAttribute("clip-path", "url(#sir-clip)");
+
+      const duration = 3200;
+      let start = null;
+      function frame(time) {
+        if (start === null) start = time;
+        const progress = Math.min((time - start) / duration, 1);
+        const t = progress * days;
+        const before = points[Math.min(Math.floor(t), points.length - 1)];
+        const after = points[Math.min(Math.floor(t) + 1, points.length - 1)];
+        const share = t - Math.floor(t);
+        clip.setAttribute("width", x(t));
+        dots.forEach(({ key, dot }) => {
+          dot.setAttribute("cx", x(t));
+          dot.setAttribute("cy", y(before[key] + (after[key] - before[key]) * share));
+        });
+        if (t >= peak.t) infectedLabel.classList.remove("is-hidden");
+        if (progress < 1) {
+          requestAnimationFrame(frame);
+          return;
+        }
+        curves.removeAttribute("clip-path");
+        labels.forEach((label) => label.classList.remove("is-hidden"));
+        dots.forEach(({ dot }) => dot.classList.add("is-hidden"));
+      }
+      requestAnimationFrame(frame);
+    })();
+
+    // Fade content in with a short rise, once, as it scrolls into view. Anything already
+    // on screen at load is left alone, and nothing is hidden for reduced motion.
+    (function revealOnScroll() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const targets = [...document.querySelectorAll(".prose, .week h3, .schedule tbody tr, .faculty-trigger")]
+        .filter((el) => el.getBoundingClientRect().top > window.innerHeight);
+      const observer = new IntersectionObserver((entries) => {
+        entries.filter((entry) => entry.isIntersecting).forEach((entry, order) => {
+          const el = entry.target;
+          observer.unobserve(el);
+          el.classList.remove("reveal-wait");
+          el.animate(
+            [{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }],
+            { duration: 1000, delay: Math.min(order, 6) * 50, easing: "ease-out", fill: "backwards" }
+          );
+        });
+      }, { rootMargin: "0px 0px -5% 0px" });
+      targets.forEach((el) => {
+        el.classList.add("reveal-wait");
+        observer.observe(el);
+      });
     })();
 
     // Mark the nav link of the section currently on screen.
