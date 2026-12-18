@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <title>Outbreak response I</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+  <style>
+    :root {
+      --navy: #002552;
+      --navy-dark: #001833;
+      --green: #0d9aa9;
+      --green-dark: #0a7f8c;
+      --navy-soft: #ccdceb;
+      --green-soft: #d9f0f2;
+      --amber: #5e676c;
+      --amber-soft: #eceef0;
+      --ink: #1c2833;
+      --rule: #cbcfd2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Lexend", "Aptos", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+    }
+
+    .reveal {
+      font-family: inherit;
+      font-size: 30px;
+    }
+
+    .reveal .progress {
+      height: 6px;
+      background: var(--navy-soft);
+      color: var(--green);
+    }
+
+    .reveal .progress span {
+      background: var(--green);
+    }
+
+    .reveal .slides section {
+      text-align: left;
+      height: 100%;
+    }
+
+    /* Charité-style header rule + persistent footer */
+    .reveal .slides section:not(.title-slide) {
+      border-top: 6px solid var(--navy);
+      padding-top: 0.8em;
+      padding-bottom: 1.4em;
+    }
+
+    .reveal .slides section:not(.title-slide)::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 90px;
+      height: 4px;
+      background: var(--green);
+    }
+
+    .reveal .slides section:not(.title-slide)::before {
+      content: "Outbreak response I";
+      position: absolute;
+      bottom: 0.3em;
+      left: 0;
+      font-size: 0.32em;
+      letter-spacing: 0.03em;
+      color: #5e676c;
+      font-weight: 500;
+    }
+
+    .reveal h2 {
+      font-size: 1.55em;
+      color: var(--navy);
+      margin-bottom: 0.5em;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: -0.01em;
+    }
+
+    .reveal h3 {
+      font-size: 1.2em;
+      color: var(--green-dark);
+      font-weight: 600;
+    }
+
+    .reveal p, .reveal li {
+      font-size: 0.82em;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .reveal ul {
+      margin-left: 1.1em;
+      list-style: none;
+    }
+
+    .reveal li {
+      margin-bottom: 0.32em;
+      position: relative;
+      padding-left: 0.8em;
+    }
+
+    .reveal li:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.5em;
+      width: 6px;
+      height: 6px;
+      background: var(--green);
+    }
+
+    .reveal .title-slide {
+      background: var(--navy-dark);
+      color: white;
+      overflow: hidden;
+    }
+
+    .reveal .title-slide .title-inner {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .reveal .title-slide::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 10px;
+      background: var(--green);
+    }
+
+    .reveal .title-slide h2 {
+      color: white;
+      font-size: 1.9em;
+      font-weight: 700;
+      margin-bottom: 0.6em;
+      letter-spacing: -0.01em;
+    }
+
+    .reveal .title-slide p {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.95em;
+    }
+
+    .example-box {
+      background: var(--navy-soft);
+      border-left: 5px solid var(--navy);
+      padding: 0.7em 0.8em;
+      margin: 0.6em 0;
+      border-radius: 2px;
+      text-align: left;
+      font-size: 0.82em;
+      line-height: 1.45;
+    }
+
+    .example-box strong {
+      color: var(--navy);
+      display: block;
+      margin-bottom: 0.25em;
+    }
+
+    .highlight-box {
+      background: var(--green-soft);
+      border-left: 5px solid var(--green);
+      padding: 0.7em 0.8em;
+      margin: 0.6em 0;
+      border-radius: 2px;
+      text-align: left;
+      font-size: 0.82em;
+      line-height: 1.45;
+    }
+
+    .highlight-box strong {
+      color: var(--green-dark);
+      display: block;
+      margin-bottom: 0.25em;
+    }
+
+    .reveal .example-box p,
+    .reveal .highlight-box p {
+      font-size: 1em;
+    }
+
+    .question-card {
+      display: flex;
+      align-items: center;
+      gap: 0.65em;
+      background: var(--amber-soft);
+      border-left: 5px solid var(--amber);
+      padding: 0.55em 0.8em;
+      margin: 0.5em 0 0;
+      border-radius: 2px;
+      font-size: 0.82em;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .question-card .q-mark {
+      flex: 0 0 auto;
+      width: 1.6em;
+      height: 1.6em;
+      border-radius: 50%;
+      background: var(--amber);
+      color: #fff;
+      font-weight: 700;
+      line-height: 1.6em;
+      text-align: center;
+    }
+
+    .reveal figure {
+      margin: 0.2em 0 0;
+    }
+
+    .reveal figure svg {
+      width: 100%;
+      max-width: 90%;
+      height: auto;
+      display: block;
+    }
+
+    .reveal figure.fig-compact svg {
+      max-width: 70%;
+    }
+
+    .reveal figure.fig-mid svg {
+      max-width: 84%;
+    }
+
+    .reveal figure text {
+      font-family: inherit;
+    }
+
+    .reveal figure .f-title { font-size: 21px; font-weight: 700; fill: var(--navy); }
+    .reveal figure .f-sub { font-size: 15px; fill: #647382; }
+    .reveal figure .f-note { font-size: 15px; fill: #647382; }
+    .reveal figure .f-box { font-size: 18px; font-weight: 700; fill: var(--navy); }
+    .reveal figure .f-arrow { font-size: 16px; fill: #5e676c; }
+    .reveal figure .f-key { font-size: 16px; font-weight: 700; fill: var(--green-dark); }
+    .reveal figure .f-amber { font-size: 16px; font-weight: 700; fill: #5e676c; }
+    .reveal figure .f-legend { font-size: 16px; font-weight: 700; fill: var(--navy); }
+    .reveal figure .f-axis { font-size: 14px; fill: #7c8a97; }
+    .reveal figure .f-axis-title { font-size: 15px; font-weight: 600; fill: #5e676c; }
+
+    .reveal .source {
+      font-size: 0.4em;
+      color: #5e676c;
+      margin: 0.35em 0 0;
+      line-height: 1.4;
+    }
+
+    .reveal figcaption {
+      font-size: 0.48em;
+      color: #7c8a97;
+      line-height: 1.4;
+    }
+
+    .reveal .fig-label {
+      font-size: 0.56em;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0.3em 0 0;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6em;
+      margin: 0.6em 0;
+    }
+
+    .concept-box {
+      background: var(--navy-soft);
+      padding: 0.65em;
+      border-radius: 2px;
+      border-left: 4px solid var(--navy);
+    }
+
+    .concept-box h4 {
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 0.3em;
+    }
+
+    @media (max-width: 768px) {
+      .reveal {
+        font-size: 22px;
+      }
+
+      .concept-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+
+    /* Section name in the footer */
+    .reveal .slides section[data-part]:not(.title-slide)::before { content: "Outbreak response I  |  " attr(data-part); }
+
+    /* Three-part slide */
+    .three-parts { grid-template-columns: 1fr 1fr 1fr; }
+    .three-parts .concept-box { padding: 0.7em 0.8em; }
+    .three-parts h3 { font-size: 0.95em; margin: 0.3em 0 0.4em; }
+    .three-parts p { font-size: 0.62em; }
+
+    /* Data and reporting slides */
+    .data-two h3 { font-size: 1em; }
+    .data-two p { font-size: 0.64em; margin: 0.5em 0 0; }
+    .reveal .data-table { width: 100%; border-collapse: collapse; font-size: 0.6em; margin: 0.4em 0 0.6em; }
+    .reveal .data-table th { text-align: left; color: var(--navy); border-bottom: 2px solid var(--navy); padding: 0.4em 0.6em; }
+    .reveal .data-table td { border-bottom: 1px solid var(--rule); padding: 0.45em 0.6em; vertical-align: top; line-height: 1.35; }
+    .reveal .guide-table { font-size: 0.54em; }
+    .topic-grid.repo-grid { grid-template-columns: 1fr 1fr 1fr; }
+    .reveal .repo-grid div { font-size: 0.6em; padding: 0.6em 0.7em; }
+    .reveal .suff-table { font-size: 0.56em; }
+    .flow.growth { margin: 0.4em 0 0.6em; }
+    .flow.growth div { font-size: 0.56em; }
+    .flow.growth div b { font-size: 2em; line-height: 1.1; }
+    .who-layout { display: grid; grid-template-columns: 1fr 250px; gap: 1.2em; align-items: start; }
+    .who-layout p, .who-layout li { font-size: 0.7em; }
+    .reveal .who-layout img { width: 100%; margin: 0; border: 1px solid var(--rule); }
+    .take-home { display: grid; gap: 0.4em; margin-bottom: 0.7em; }
+    .take-home div { display: grid; grid-template-columns: 1.6em 1fr; align-items: center; background: var(--navy-soft); border-left: 4px solid var(--navy); padding: 0.35em 0.7em; }
+    .take-home span { font-size: 1.5em; font-weight: 800; color: var(--green-dark); line-height: 1; }
+    .reveal .take-home p { font-size: 0.68em; margin: 0; }
+    .take-home + ul li { font-size: 0.72em; }
+
+    /* Section dividers */
+    .reveal .divider-slide { background: var(--navy); }
+    .reveal .slides section.divider-slide { padding-left: 1.2em; }
+    .reveal .divider-slide h2 { color: white; font-size: 2em; margin-top: 0.2em; }
+    .reveal .divider-slide p { color: #a6dbe1; }
+    .reveal .slides section.divider-slide::before { color: #9fb3c6; left: 4em; }
+    .divider-letter { display: block; margin-top: 1.1em; font-size: 4.5em; font-weight: 800; line-height: 1; color: var(--green); }
+
+    /* Lettered boxes */
+    .part-letter { display: block; font-size: 2.2em; font-weight: 800; color: var(--green); line-height: 1; }
+    .three-parts .part-source { color: var(--navy); font-weight: 600; margin-top: 0.6em; }
+    /* WHO guidance slides */
+    .topic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45em; margin-top: 0.4em; }
+    .topic-grid div { background: var(--navy-soft); border-left: 4px solid var(--navy); padding: 0.45em 0.6em; font-size: 0.55em; line-height: 1.35; }
+    .flow { display: flex; gap: 0.3em; margin: 0.2em 0 0.5em; }
+    .flow div { flex: 1; position: relative; background: var(--navy); color: white; padding: 0.4em 0.9em 0.4em 0.6em; font-size: 0.48em; line-height: 1.3; clip-path: polygon(0 0, calc(100% - 0.8em) 0, 100% 50%, calc(100% - 0.8em) 100%, 0 100%, 0.8em 50%); padding-left: 1.2em; }
+    .flow div:first-child { clip-path: polygon(0 0, calc(100% - 0.8em) 0, 100% 50%, calc(100% - 0.8em) 100%, 0 100%); padding-left: 0.6em; background: var(--green-dark); }
+    .flow div b { display: block; font-size: 1.15em; margin-bottom: 0.1em; }
+    .tag { display: inline-block; font-size: 0.7em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.1em 0.5em; margin-right: 0.4em; border-radius: 2px; color: white; vertical-align: 0.1em; }
+    .highlight-box.compact, .question-card.compact { font-size: 0.62em; font-weight: 400; padding: 0.45em 0.8em; margin: 0.4em 0 0; }
+    .tag { white-space: nowrap; }
+    .tag-who { background: var(--green-dark); }
+    .tag-own { background: var(--amber); }
+    .topic-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+    .topic-grid.pitfalls div { font-size: 0.62em; padding: 0.6em 0.7em; }
+    .highlight-box b { display: inline; }
+    .topic-grid div b { color: var(--navy); display: block; font-size: 1.1em; margin-bottom: 0.15em; }
+    .source { position: absolute; bottom: 1.2em; right: 0; font-size: 0.32em !important; color: #5e676c !important; }
+    .source a { color: inherit; }
+
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: "Lexend", "Aptos", "Segoe UI", Arial, sans-serif; }
+
+    /* CCGH logo: large on the title slide, small on every other slide. */
+    .reveal .title-slide .title-logo {
+      position: absolute;
+      top: 0.4em;
+      right: 0;
+      height: 2.6em;
+      width: auto;
+      margin: 0;
+    }
+
+    .deck-logo {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      height: 46px;
+      width: auto;
+      z-index: 30;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .on-title-slide .deck-logo { opacity: 0; }
+
+    /* Data-driven visuals (outbreak-viz.js). Steps are invisible fragments added by the script below. */
+    .viz { width: 100%; margin-top: 0.4em; }
+    .viz svg { width: 100%; height: auto; display: block; font-family: inherit; overflow: visible; }
+    .reveal .viz-step { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+    /* Map of delays: four groups; the priority-step fragment brings the priority ones forward
+       in their visual's colour (--c) and fades the rest */
+    .delay-map { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9em; margin-top: 0.6em; }
+    .delay-group h4 { color: var(--navy); font-size: 0.54em; font-weight: 700; text-transform: uppercase; min-height: 3.2em; box-sizing: border-box; line-height: 1.25; display: flex; align-items: flex-end;
+      letter-spacing: 0.03em; margin: 0 0 0.6em; padding-bottom: 0.35em; border-bottom: 2px solid var(--navy); }
+    .delay { border-left: 5px solid var(--rule); background: #f4f5f6; padding: 0.45em 0.6em; margin-bottom: 0.5em;
+      transition: opacity 0.6s ease, border-color 0.6s ease, background-color 0.6s ease; }
+    .delay b { display: block; font-size: 0.56em; color: var(--ink); }
+    .delay span { display: block; font-size: 0.44em; color: #647382; margin-top: 0.15em; }
+    .reveal .priority-step { position: absolute; width: 0; height: 0; overflow: hidden; }
+    section:has(.priority-step.visible) .delay:not(.priority) { opacity: 0.3; }
+    section:has(.priority-step.visible) .delay.priority { border-left-color: var(--c);
+      background: color-mix(in srgb, var(--c) 12%, white); }
+    section:has(.priority-step.visible) .delay.priority b { color: var(--c); }
+  </style>
+</head>
+<body>
+<body>
+  <img class="deck-logo" src="../../ccgh-logo.png" alt="Charité Center for Global Health">
+  <div class="reveal">
+    <div class="slides">
+      <!-- Title -->
+      <section class="title-slide">
+        <img class="title-logo" src="../../ccgh-logo-white.png" alt="Charité Center for Global Health">
+        <div class="title-inner">
+          <h2>Outbreak response I</h2>
+          <p>Delay distributions for outbreak analytics</p>
+          <p style="margin-top: 40px; font-size: 1.1em;">Hugo Soubrier</p>
+        </div>
+      </section>
+
+      <!-- Learning objectives -->
+      <section>
+        <h2>Learning Objectives</h2>
+        <p>By the end of this lecture, you will be able to:</p>
+        <ul>
+          <li>Explain why epidemiological quantities should be treated as distributions rather than single values, and how their shape and tails affect operational decisions</li>
+          <li>Define and distinguish the incubation period, serial interval, generation interval and reporting delays, and describe what each tells us about transmission and control</li>
+          <li>Identify the field data needed to estimate each delay</li>
+          <li>Recognise the main biases in real-time delay estimation, and interpret real-time surveillance data in light of reporting delays</li>
+        </ul>
+      </section>
+
+      <!-- Introduction: why delays matter (content to come) -->
+      <section>
+        <h2>Why delays matter in infectious disease modelling</h2>
+      </section>
+
+      <!-- Introduction visuals: one case's timeline (case 2), then the whole outbreak and its
+           distributions. Drawn by outbreak-viz.js from ebola-data.js; the steps are in VIZ_SCENES. -->
+      <section>
+        <div class="viz" data-viz="single-case"></div>
+      </section>
+
+      <!-- The transmission pair: case 2 infects case 13, then the generation and serial
+           intervals. No slide transition: it opens on the last picture of the slide before. -->
+      <section data-transition="none">
+        <div class="viz" data-viz="transmission-pair"></div>
+      </section>
+
+      <!-- No slide transition: this visual opens on the last picture of the slide before -->
+      <section data-transition="none">
+        <div class="viz" data-viz="outbreak-distributions" data-view="tree"></div>
+      </section>
+
+      <!-- The distributions alone: what a mean and an SD capture, then the tails they miss.
+           No slide transition: it opens on the last picture of the slide before. -->
+      <section data-transition="none">
+        <div class="viz" data-viz="distribution-summaries" data-view="tree"></div>
+      </section>
+
+      <!-- Fitted distributions: a gamma curve over each histogram, its parameters, then the
+           gamma against the lognormal and the Weibull. No slide transition. -->
+      <section data-transition="none">
+        <div class="viz" data-viz="fitted-distributions" data-view="tree"></div>
+      </section>
+
+      <!-- A. The key delays -->
+      <section class="divider-slide" data-part="A. The key delays">
+        <span class="divider-letter">A</span>
+        <h2>The key delays</h2>
+        <p>Incubation, serial and generation intervals, reporting delays</p>
+      </section>
+
+      <!-- Every delay we could estimate, grouped by what it describes; one click brings
+           forward the five this lecture covers (coloured as in the visuals) -->
+      <section data-part="A. The key delays">
+        <div class="delay-map">
+          <div class="delay-group">
+            <h4>Natural history</h4>
+            <div class="delay priority" style="--c: #0d9aa9"><b>Incubation period</b><span>infection → symptom onset</span></div>
+            <div class="delay"><b>Latent period</b><span>infection → infectiousness</span></div>
+            <div class="delay"><b>Infectious period</b><span>start → end of infectiousness</span></div>
+            <div class="delay"><b>Pre-symptomatic period</b><span>infectiousness → symptom onset</span></div>
+          </div>
+          <div class="delay-group">
+            <h4>Transmission</h4>
+            <div class="delay priority" style="--c: #e09f3e"><b>Generation interval</b><span>infection → infection of infectee</span></div>
+            <div class="delay priority" style="--c: #9e2a2b"><b>Serial interval</b><span>onset → onset of infectee</span></div>
+            <div class="delay"><b>Onset to transmission</b><span>symptom onset → infection of infectee</span></div>
+          </div>
+          <div class="delay-group">
+            <h4>Clinical course</h4>
+            <div class="delay priority" style="--c: #5e676c"><b>Onset to outcome</b><span>symptom onset → death or recovery</span></div>
+            <div class="delay"><b>Onset to hospitalisation</b><span>symptom onset → admission</span></div>
+            <div class="delay"><b>Length of stay</b><span>admission → discharge or death</span></div>
+            <div class="delay"><b>Death to burial</b><span>death → burial</span></div>
+          </div>
+          <div class="delay-group">
+            <h4>Surveillance and response</h4>
+            <div class="delay priority" style="--c: #002552"><b>Onset to report</b><span>symptom onset → notification</span></div>
+            <div class="delay"><b>Onset to isolation</b><span>symptom onset → isolation</span></div>
+            <div class="delay"><b>Sample to result</b><span>sample collection → lab result</span></div>
+            <div class="delay"><b>Report to contact follow-up</b><span>notification → contacts listed</span></div>
+          </div>
+        </div>
+        <span class="fragment priority-step"></span>
+      </section>
+
+      <!-- B. Estimating delays from field data -->
+      <section class="divider-slide" data-part="B. Estimating delays from field data">
+        <span class="divider-letter">B</span>
+        <h2>Estimating delays from field data</h2>
+        <p>What data we need, and how we use it</p>
+      </section>
+
+      <section data-part="B. Estimating delays from field data">
+        <h2>TODO</h2>
+      </section>
+
+      <!-- C. Biases in real time -->
+      <section class="divider-slide" data-part="C. Biases in real time">
+        <span class="divider-letter">C</span>
+        <h2>Biases in real time</h2>
+        <p>Truncation, censoring and reporting delays</p>
+      </section>
+
+      <section data-part="C. Biases in real time">
+        <h2>TODO</h2>
+      </section>
+
+      <!-- Take-home -->
+      <section>
+        <h2>Key take-home messages</h2>
+        <div class="take-home">
+          <div><span>A</span><p><strong>TODO</strong></p></div>
+          <div><span>B</span><p><strong>TODO</strong></p></div>
+          <div><span>C</span><p><strong>TODO</strong></p></div>
+        </div>
+      </section>
+
+      <!-- What's next -->
+      <section>
+        <h2>What's next?</h2>
+        <div class="highlight-box"><strong>Next:</strong> Outbreak response II: the offspring distribution and the reproduction number.</div>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="ebola-data.js"></script>
+  <script src="outbreak-viz.js"></script>
+  <script>
+    // One state per click for each visual. See outbreak-viz.js for what a state can hold.
+    const ebola = OutbreakViz.prepare(window.EBOLA_DATA);
+    const ALL_EVENTS = ['infection', 'onset', 'report', 'outcome'];
+
+    // Case 2: the case whose timeline is built first, and from which the tree zooms out
+    const INDEX = 2;
+
+    // Case 13: infected by case 2, the pair for the generation and serial intervals, and
+    // the pair the tree's key is drawn from
+    const PAIR = 13;
+
+    const SINGLE_DELAYS = ['incubation', 'onset_to_report', 'onset_to_outcome'].map(delay => ({ case: INDEX, delay }));
+    const single = { cases: [INDEX], domain: OutbreakViz.extent(ebola, [INDEX]), labels: [INDEX] };
+    const pair = { cases: [INDEX, PAIR], domain: OutbreakViz.extent(ebola, [INDEX, PAIR]), rowStep: 170, events: ALL_EVENTS, bands: [INDEX] };
+    const PAIR_LINK = [[INDEX, PAIR]];
+    // The whole outbreak, then its empirical distributions: one click highlights every
+    // delay in the tree, the next sends them all to their histograms
+    const DIST_ORDER = ['incubation', 'onset_to_report', 'onset_to_outcome', 'gi', 'si'];
+
+    const VIZ_SCENES = {
+      'single-case': [
+        // the timeline first, one event per click
+        { ...single, events: ['infection'] },
+        { ...single, events: ['infection', 'onset'] },
+        { ...single, events: ['infection', 'onset', 'report'] },
+        { ...single, events: ALL_EVENTS },
+        // then the delays between the events, one per click
+        { ...single, events: ALL_EVENTS, brackets: SINGLE_DELAYS.slice(0, 1) },
+        { ...single, events: ALL_EVENTS, brackets: SINGLE_DELAYS.slice(0, 2) },
+        { ...single, events: ALL_EVENTS, brackets: SINGLE_DELAYS },
+        { ...single, events: ALL_EVENTS, brackets: SINGLE_DELAYS, bands: [INDEX] }
+      ],
+      'transmission-pair': [
+        // the infectee's row appears, then its infection by case 2, then its own events
+        { ...pair, eventsBy: { [PAIR]: [] } },
+        { ...pair, eventsBy: { [PAIR]: ['infection'] }, links: PAIR_LINK },
+        { ...pair, links: PAIR_LINK },
+        // then the intervals between the two, one per click
+        { ...pair, links: PAIR_LINK, pairs: [{ from: INDEX, to: PAIR, type: 'gi' }] },
+        { ...pair, links: PAIR_LINK, pairs: [{ from: INDEX, to: PAIR, type: 'gi' }, { from: INDEX, to: PAIR, type: 'si' }] }
+      ],
+      'outbreak-distributions': [
+        // the pair goes up to become the key, and the whole outbreak appears under it
+        { key: true },
+        { compact: true, key: true, highlight: DIST_ORDER },
+        { compact: true, key: true, dists: DIST_ORDER }
+      ],
+      'distribution-summaries': [
+        { hideTree: true, dists: DIST_ORDER },
+        { hideTree: true, dists: DIST_ORDER, stats: true },
+        { hideTree: true, dists: DIST_ORDER, stats: true, tails: true }
+      ],
+      'fitted-distributions': [
+        // the histograms again, then a gamma fitted to each, its parameters, then the
+        // other usual families, the lowest AIC in bold
+        { hideTree: true, dists: DIST_ORDER },
+        { hideTree: true, dists: DIST_ORDER, fits: ['gamma'] },
+        { hideTree: true, dists: DIST_ORDER, fits: ['gamma'], params: true },
+        { hideTree: true, dists: DIST_ORDER, fits: ['gamma', 'lognormal', 'weibull'], compare: true }
+      ]
+    };
+
+    // Arriving from the slide before, a visual can start from that slide's last picture:
+    // the pair opens on case 2's timeline, which moves up for case 13; the tree opens on
+    // the pair, which shrinks into the key as the outbreak appears; the summaries open on
+    // the tree with its histograms, then the tree fades away.
+    const VIZ_ENTRY = {
+      'transmission-pair': VIZ_SCENES['single-case'][VIZ_SCENES['single-case'].length - 1],
+      'outbreak-distributions': { focus: [INDEX, PAIR], hideTree: true, keyMode: 'big' },
+      'distribution-summaries': { compact: true, key: true, dists: DIST_ORDER },
+      'fitted-distributions': { hideTree: true, dists: DIST_ORDER, stats: true, tails: true }
+    };
+
+    // Build each visual and add one invisible fragment per extra step, before reveal counts them
+    document.querySelectorAll('[data-viz]').forEach(el => {
+      const scenes = VIZ_SCENES[el.dataset.viz];
+      const makeView = el.dataset.view === 'tree' ? OutbreakViz.tree : OutbreakViz.timeline;
+      el.vizView = makeView(el, ebola, { height: 540, keyCase: PAIR });
+      el.vizView.render(scenes[0], false);
+      for (let i = 1; i < scenes.length; i++) {
+        const step = document.createElement('span');
+        step.className = 'fragment viz-step';
+        el.closest('section').appendChild(step);
+      }
+    });
+
+    const syncViz = (animate, event) => {
+      const slide = Reveal.getCurrentSlide();
+      const el = slide && slide.querySelector('[data-viz]');
+      if (!el) return;
+      const step = slide.querySelectorAll('.viz-step.visible').length;
+      const entry = VIZ_ENTRY[el.dataset.viz];
+      const fromPrevious = event && event.previousSlide && event.indexh === Reveal.getIndices(event.previousSlide).h + 1;
+      if (entry && step === 0 && fromPrevious) {
+        el.vizView.render(entry, false);
+        setTimeout(() => el.vizView.render(VIZ_SCENES[el.dataset.viz][0], true), 400);
+        return;
+      }
+      el.vizView.render(VIZ_SCENES[el.dataset.viz][step], animate);
+    };
+
+    Reveal.initialize({
+      controls: true,
+      controlsLayout: 'bottom-right',
+      progress: true,
+      slideNumber: 'c/t',
+      hash: true,
+      center: false,
+      transition: 'slide'
+    });
+    // Hide the small corner logo on the title slide, which shows its own, and on the dark section slides.
+    const syncTitleLogo = () => document.body.classList.toggle('on-title-slide', Reveal.getCurrentSlide()?.matches('.title-slide, .divider-slide'));
+    Reveal.on('ready', syncTitleLogo);
+    Reveal.on('slidechanged', syncTitleLogo);
+    Reveal.on('ready', () => syncViz(false));
+    Reveal.on('slidechanged', event => syncViz(false, event));
+    Reveal.on('fragmentshown', () => syncViz(true));
+    Reveal.on('fragmenthidden', () => syncViz(true));
+    // Canvas visuals draw at screen resolution: redraw when reveal.js rescales the slides
+    Reveal.on('resize', () => document.querySelectorAll('[data-viz]').forEach(el => el.vizView.resize && el.vizView.resize()));
+  </script>
+</body>
+</html>
